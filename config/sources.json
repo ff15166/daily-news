@@ -274,6 +274,28 @@
    "enabled": true
   },
   {
+   "id": "sina-rollnews",
+   "name": "新浪新闻",
+   "type": "rsshub",
+   "route": "/sina/rollnews",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "ithome",
+   "name": "IT之家",
+   "type": "direct",
+   "url": "https://www.ithome.com/rss/",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
    "id": "36kr-newsflashes",
    "name": "36氪快讯",
    "type": "rsshub",
@@ -318,24 +340,79 @@
    "enabled": true
   },
   {
-   "id": "ap-tech",
-   "name": "美联社-科技",
+   "id": "huanqiu-news",
+   "name": "环球网",
    "type": "rsshub",
-   "route": "/apnews/topics/technology",
+   "route": "/huanqiu/news",
    "category": "tech",
    "subcategory": "科技资讯",
-   "lang": "en",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "guokr-science",
+   "name": "果壳科学",
+   "type": "rsshub",
+   "route": "/guokr/scientific",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "solidot",
+   "name": "奇客资讯",
+   "type": "rsshub",
+   "route": "/solidot",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "sspai",
+   "name": "少数派",
+   "type": "direct",
+   "url": "https://sspai.com/feed",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "sspai-matrix",
+   "name": "少数派-Matrix",
+   "type": "rsshub",
+   "route": "/sspai/matrix",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
    "priority": 2,
    "enabled": true
   },
   {
-   "id": "hnrss",
-   "name": "Hacker News",
+   "id": "tmtpost",
+   "name": "钛媒体",
    "type": "direct",
-   "url": "https://hnrss.org/frontpage",
+   "url": "https://www.tmtpost.com/rss.xml",
    "category": "tech",
-   "subcategory": "开发者",
-   "lang": "en",
+   "subcategory": "AI / 人工智能",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "36kr-techinfo",
+   "name": "36氪-科技",
+   "type": "rsshub",
+   "route": "/36kr/information/technology",
+   "category": "tech",
+   "subcategory": "AI / 人工智能",
+   "lang": "zh",
    "priority": 1,
    "enabled": true
   },
@@ -359,105 +436,6 @@
    "subcategory": "开发者",
    "lang": "zh",
    "priority": 2,
-   "enabled": true
-  },
-  {
-   "id": "36kr-techinfo",
-   "name": "36氪-科技",
-   "type": "rsshub",
-   "route": "/36kr/information/technology",
-   "category": "tech",
-   "subcategory": "AI / 人工智能",
-   "lang": "zh",
-   "priority": 1,
-   "enabled": true
-  },
-  {
-   "id": "techcrunch",
-   "name": "TechCrunch",
-   "type": "direct",
-   "url": "https://techcrunch.com/feed/",
-   "category": "tech",
-   "subcategory": "AI / 人工智能",
-   "lang": "en",
-   "priority": 1,
-   "enabled": true
-  },
-  {
-   "id": "theverge",
-   "name": "The Verge",
-   "type": "direct",
-   "url": "https://www.theverge.com/rss/index.xml",
-   "category": "tech",
-   "subcategory": "AI / 人工智能",
-   "lang": "en",
-   "priority": 1,
-   "enabled": true
-  },
-  {
-   "id": "guokr-science",
-   "name": "果壳科学",
-   "type": "rsshub",
-   "route": "/guokr/scientific",
-   "category": "tech",
-   "subcategory": "科学前沿",
-   "lang": "zh",
-   "priority": 2,
-   "enabled": true
-  },
-  {
-   "id": "nature-research",
-   "name": "Nature 最新研究",
-   "type": "rsshub",
-   "route": "/nature/research",
-   "category": "tech",
-   "subcategory": "科学前沿",
-   "lang": "en",
-   "priority": 1,
-   "enabled": true
-  },
-  {
-   "id": "solidot",
-   "name": "奇客资讯",
-   "type": "rsshub",
-   "route": "/solidot",
-   "category": "tech",
-   "subcategory": "科学前沿",
-   "lang": "zh",
-   "priority": 3,
-   "enabled": true
-  },
-  {
-   "id": "sspai",
-   "name": "少数派",
-   "type": "direct",
-   "url": "https://sspai.com/feed",
-   "category": "tech",
-   "subcategory": "数码产品",
-   "lang": "zh",
-   "priority": 1,
-   "enabled": true
-  },
-  {
-   "id": "sspai-matrix",
-   "name": "少数派-Matrix",
-   "type": "rsshub",
-   "route": "/sspai/matrix",
-   "category": "tech",
-   "subcategory": "数码产品",
-   "lang": "zh",
-   "priority": 2,
-   "enabled": true
-  },
-  {
-   "id": "arstechnica",
-   "name": "Ars Technica",
-   "type": "direct",
-   "url": "https://feeds.arstechnica.com/arstechnica/index",
-   "category": "tech",
-   "subcategory": "数码产品",
-   "lang": "en",
-   "priority": 1,
    "enabled": true
   }
  ],

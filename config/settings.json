@@ -6,7 +6,7 @@
  "concurrency": {
   "max_concurrent": 20,
   "per_domain_delay_sec": 0.1,
-  "request_timeout_sec": 8,
+  "request_timeout_sec": 15,
   "request_timeout_sec_rsshub": 15,
   "max_retries": 0,
   "backoff_base_sec": 1,
