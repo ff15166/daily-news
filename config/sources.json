@@ -1,0 +1,488 @@
+{
+ "rsshub_base": "http://localhost:1200",
+ "rsshub_fallbacks": [
+  "https://rsshub.rssforever.com",
+  "https://rsshub.app"
+ ],
+ "translations": {
+  "cache_file": "output/.translation_cache.json",
+  "method": "rule"
+ },
+ "sources": [
+  {
+   "id": "bbc-world",
+   "name": "BBC World",
+   "type": "rsshub",
+   "route": "/bbc/world",
+   "category": "international",
+   "subcategory": "综合国际",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "zaobao-world",
+   "name": "联合早报-国际",
+   "type": "rsshub",
+   "route": "/zaobao/realtime/world",
+   "category": "international",
+   "subcategory": "综合国际",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "zaobao-china",
+   "name": "联合早报-中国",
+   "type": "rsshub",
+   "route": "/zaobao/realtime/china",
+   "category": "international",
+   "subcategory": "亚太地区",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "zaobao-sea",
+   "name": "联合早报-东南亚",
+   "type": "rsshub",
+   "route": "/zaobao/realtime/sea",
+   "category": "international",
+   "subcategory": "亚太地区",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "people-military",
+   "name": "人民网-军事",
+   "type": "rsshub",
+   "route": "/people/military",
+   "category": "international",
+   "subcategory": "亚太地区",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "ap-world",
+   "name": "美联社-国际",
+   "type": "rsshub",
+   "route": "/apnews/topics/world-news",
+   "category": "international",
+   "subcategory": "欧美动态",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "chinanews",
+   "name": "中新网-滚动",
+   "type": "direct",
+   "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+   "category": "domestic",
+   "subcategory": "社会民生",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "thepaper",
+   "name": "澎湃新闻",
+   "type": "direct",
+   "url": "https://www.thepaper.cn/rss_newsDetail_wap.jsp",
+   "category": "domestic",
+   "subcategory": "社会民生",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "people-finance",
+   "name": "人民网-财经",
+   "type": "rsshub",
+   "route": "/people/finance",
+   "category": "domestic",
+   "subcategory": "时政要闻",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "zaobao-finance",
+   "name": "联合早报-财经",
+   "type": "rsshub",
+   "route": "/zaobao/realtime/finance",
+   "category": "policy",
+   "subcategory": "央行政策",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "caixin-latest",
+   "name": "财新最新",
+   "type": "rsshub",
+   "route": "/caixin/latest",
+   "category": "policy",
+   "subcategory": "央行政策",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "wallstreetcn-astock",
+   "name": "华尔街见闻-A股",
+   "type": "rsshub",
+   "route": "/wallstreetcn/news/a-stock",
+   "category": "stock",
+   "subcategory": "A股市场",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "cls-telegraph",
+   "name": "财联社电报",
+   "type": "rsshub",
+   "route": "/cls/telegraph",
+   "category": "stock",
+   "subcategory": "A股市场",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "cls-depth",
+   "name": "财联社-头条",
+   "type": "rsshub",
+   "route": "/cls/depth",
+   "category": "stock",
+   "subcategory": "A股市场",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "eastmoney-strategy",
+   "name": "东方财富-策略",
+   "type": "rsshub",
+   "route": "/eastmoney/report/strategyreport",
+   "category": "stock",
+   "subcategory": "A股市场",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "wallstreetcn-usstock",
+   "name": "华尔街见闻-美股",
+   "type": "rsshub",
+   "route": "/wallstreetcn/news/us-stock",
+   "category": "stock",
+   "subcategory": "美股市场",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "wallstreetcn-live",
+   "name": "华尔街见闻-快讯",
+   "type": "rsshub",
+   "route": "/wallstreetcn/live",
+   "category": "stock",
+   "subcategory": "美股市场",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "jin10",
+   "name": "金十数据",
+   "type": "rsshub",
+   "route": "/jin10",
+   "category": "stock",
+   "subcategory": "美股市场",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "wallstreetcn-hkstock",
+   "name": "华尔街见闻-港股",
+   "type": "rsshub",
+   "route": "/wallstreetcn/news/hk-stock",
+   "category": "stock",
+   "subcategory": "港股市场",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "gelonghui",
+   "name": "格隆汇直播",
+   "type": "rsshub",
+   "route": "/gelonghui/live",
+   "category": "stock",
+   "subcategory": "港股市场",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "wallstreetcn-global",
+   "name": "华尔街见闻-全球",
+   "type": "rsshub",
+   "route": "/wallstreetcn/news/global",
+   "category": "stock",
+   "subcategory": "全球市场",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "caixin-weekly",
+   "name": "财新周刊",
+   "type": "rsshub",
+   "route": "/caixin/weekly",
+   "category": "stock",
+   "subcategory": "研报速递",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "yicai-brief",
+   "name": "第一财经",
+   "type": "rsshub",
+   "route": "/yicai/brief",
+   "category": "stock",
+   "subcategory": "研报速递",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "36kr-feed",
+   "name": "36氪",
+   "type": "direct",
+   "url": "https://36kr.com/feed",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "36kr-newsflashes",
+   "name": "36氪快讯",
+   "type": "rsshub",
+   "route": "/36kr/newsflashes",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "huxiu",
+   "name": "虎嗅",
+   "type": "rsshub",
+   "route": "/huxiu/article",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "pingwest",
+   "name": "品玩",
+   "type": "rsshub",
+   "route": "/pingwest/status",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "wallstreetcn-tech",
+   "name": "华尔街见闻-科技",
+   "type": "rsshub",
+   "route": "/wallstreetcn/news/technology",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "ap-tech",
+   "name": "美联社-科技",
+   "type": "rsshub",
+   "route": "/apnews/topics/technology",
+   "category": "tech",
+   "subcategory": "科技资讯",
+   "lang": "en",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "hnrss",
+   "name": "Hacker News",
+   "type": "direct",
+   "url": "https://hnrss.org/frontpage",
+   "category": "tech",
+   "subcategory": "开发者",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "infoq",
+   "name": "InfoQ",
+   "type": "rsshub",
+   "route": "/infoq/recommend",
+   "category": "tech",
+   "subcategory": "开发者",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "oschina",
+   "name": "开源中国",
+   "type": "rsshub",
+   "route": "/oschina/news",
+   "category": "tech",
+   "subcategory": "开发者",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "36kr-techinfo",
+   "name": "36氪-科技",
+   "type": "rsshub",
+   "route": "/36kr/information/technology",
+   "category": "tech",
+   "subcategory": "AI / 人工智能",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "techcrunch",
+   "name": "TechCrunch",
+   "type": "direct",
+   "url": "https://techcrunch.com/feed/",
+   "category": "tech",
+   "subcategory": "AI / 人工智能",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "theverge",
+   "name": "The Verge",
+   "type": "direct",
+   "url": "https://www.theverge.com/rss/index.xml",
+   "category": "tech",
+   "subcategory": "AI / 人工智能",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "guokr-science",
+   "name": "果壳科学",
+   "type": "rsshub",
+   "route": "/guokr/scientific",
+   "category": "tech",
+   "subcategory": "科学前沿",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "nature-research",
+   "name": "Nature 最新研究",
+   "type": "rsshub",
+   "route": "/nature/research",
+   "category": "tech",
+   "subcategory": "科学前沿",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "solidot",
+   "name": "奇客资讯",
+   "type": "rsshub",
+   "route": "/solidot",
+   "category": "tech",
+   "subcategory": "科学前沿",
+   "lang": "zh",
+   "priority": 3,
+   "enabled": true
+  },
+  {
+   "id": "sspai",
+   "name": "少数派",
+   "type": "direct",
+   "url": "https://sspai.com/feed",
+   "category": "tech",
+   "subcategory": "数码产品",
+   "lang": "zh",
+   "priority": 1,
+   "enabled": true
+  },
+  {
+   "id": "sspai-matrix",
+   "name": "少数派-Matrix",
+   "type": "rsshub",
+   "route": "/sspai/matrix",
+   "category": "tech",
+   "subcategory": "数码产品",
+   "lang": "zh",
+   "priority": 2,
+   "enabled": true
+  },
+  {
+   "id": "arstechnica",
+   "name": "Ars Technica",
+   "type": "direct",
+   "url": "https://feeds.arstechnica.com/arstechnica/index",
+   "category": "tech",
+   "subcategory": "数码产品",
+   "lang": "en",
+   "priority": 1,
+   "enabled": true
+  }
+ ],
+ "hot_search": {
+  "enabled": true,
+  "sources": {
+   "baidu": "https://top.baidu.com/board?tab=realtime",
+   "weibo": "https://weibo.com/ajax/side/hotSearch",
+   "zhihu": "https://www.zhihu.com/hot"
+  },
+  "fetch_interval_minutes": 60,
+  "max_items": 10
+ },
+ "incremental": {
+  "enabled": true,
+  "fetch_interval_minutes": 120,
+  "schedule_hours": [
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22
+  ]
+ }
+}

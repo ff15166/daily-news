@@ -1,0 +1,85 @@
+{
+ "output_dir": "D:\\OpenClaw\\Mimo\\news\\output",
+ "log_dir": "D:\\OpenClaw\\Mimo\\news\\logs",
+ "log_level": "INFO",
+ "timezone": "Asia/Shanghai",
+ "concurrency": {
+  "max_concurrent": 20,
+  "per_domain_delay_sec": 0.1,
+  "request_timeout_sec": 8,
+  "request_timeout_sec_rsshub": 15,
+  "max_retries": 0,
+  "backoff_base_sec": 1,
+  "max_connections": 30,
+  "max_keepalive_connections": 15,
+  "dns_cache_ttl_sec": 300
+ },
+ "dedup": {
+  "title_similarity_threshold": 0.85,
+  "url_exact_match": true,
+  "content_fingerprint": true,
+  "cross_day_dedup": true
+ },
+ "freshness": {
+  "primary_window_hours": 24,
+  "fallback_window_days": 7,
+  "timezone": "Asia/Shanghai"
+ },
+ "limits": {
+  "max_items_per_subcategory": 20,
+  "max_items_per_category": 60,
+  "max_total_items": 200
+ },
+ "http": {
+  "user_agent": "DailyNewsBot/1.0 (+https://github.com/yourname/daily-news)",
+  "accept_language": "zh-CN,zh;q=0.9,en;q=0.8",
+  "max_redirects": 3,
+  "max_response_size_mb": 5
+ },
+ "notification": {
+  "email_enabled": false,
+  "telegram_enabled": false,
+  "signal_enabled": false,
+  "on_failure": true,
+  "partial_threshold": 0.4,
+  "channels": {
+   "email": {
+    "smtp_host": "smtp.qq.com",
+    "smtp_port": 465,
+    "smtp_ssl": true,
+    "smtp_user": "你的QQ邮箱@qq.com",
+    "smtp_password": "你的QQ邮箱授权码",
+    "recipient": "859286095@qq.com"
+   },
+   "telegram": {
+    "bot_token": "",
+    "chat_id": "",
+    "send_summary": true
+   },
+   "signal": {
+    "number": "",
+    "recipient": ""
+   }
+  }
+ },
+ "hot_trend": {
+  "enabled": true,
+  "lookback_days": 7,
+  "top_n": 10
+ },
+ "hot_search": {
+  "enabled": true,
+  "max_items": 10
+ },
+ "incremental": {
+  "enabled": true,
+  "fetch_interval_minutes": 120
+ },
+ "cleanup": {
+  "keep_days": 30
+ },
+ "reporting": {
+  "generate_on_demand": true,
+  "daily_generation_time": "22:00"
+ }
+}

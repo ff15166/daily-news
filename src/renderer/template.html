@@ -1,0 +1,601 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>📰 每日新闻速览 - {{ date_display }}</title>
+ <style>
+ :root {
+   --bg: #f8f9fa;
+   --card-bg: #ffffff;
+   --text: #1a1a1a;
+   --text-secondary: #666;
+   --border: #e0e0e0;
+   --accent-international: #1a73e8;
+   --accent-domestic: #d93025;
+   --accent-policy: #7b1fa2;
+   --accent-stock: #e37400;
+   --accent-tech: #0097a7;
+   --accent-highlight: #ffd700;
+   --accent-hot: #ff4444;
+ }
+ [data-theme="dark"] {
+   --bg: #1a1a2e;
+   --card-bg: #16213e;
+   --text: #e0e0e0;
+   --text-secondary: #999;
+   --border: #2a2a4a;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+   font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+   background: var(--bg);
+   color: var(--text);
+   max-width: 960px;
+   margin: 0 auto;
+   padding: 20px;
+   transition: background 0.3s, color 0.3s;
+ }
+ .header {
+   text-align: center;
+   padding: 24px 0;
+   border-bottom: 2px solid var(--border);
+   margin-bottom: 20px;
+ }
+ .header h1 { font-size: 26px; }
+ .header .meta { color: var(--text-secondary); font-size: 14px; margin-top: 8px; }
+ .theme-toggle {
+   position: fixed; top: 16px; right: 16px;
+   width: 40px; height: 40px;
+   border: 1px solid var(--border);
+   border-radius: 50%;
+   background: var(--card-bg);
+   cursor: pointer;
+   font-size: 18px;
+   z-index: 100;
+   transition: all 0.2s;
+ }
+ .theme-toggle:hover { transform: scale(1.1); }
+ .search-bar {
+   padding: 12px 0;
+   border-bottom: 1px solid var(--border);
+   margin-bottom: 12px;
+ }
+ .search-bar input {
+   width: 100%;
+   padding: 10px 16px;
+   border: 1px solid var(--border);
+   border-radius: 24px;
+   background: var(--card-bg);
+   color: var(--text);
+   font-size: 14px;
+   outline: none;
+   transition: border-color 0.2s;
+ }
+ .search-bar input:focus { border-color: var(--accent-international); }
+ .filter-bar {
+   display: flex; gap: 8px;
+   padding: 12px 0;
+   border-bottom: 1px solid var(--border);
+   margin-bottom: 16px;
+   flex-wrap: wrap;
+ }
+ .filter-btn {
+   padding: 6px 16px;
+   border: 1px solid var(--border);
+   border-radius: 20px;
+   background: var(--card-bg);
+   color: var(--text);
+   cursor: pointer;
+   font-size: 14px;
+   transition: all 0.2s;
+ }
+ .filter-btn:hover, .filter-btn.active {
+   background: var(--accent-international);
+   color: white;
+   border-color: var(--accent-international);
+ }
+ .alert-bar {
+   background: #fff3cd;
+   border: 1px solid #ffc107;
+   color: #333;
+   padding: 10px 16px;
+   border-radius: 6px;
+   margin-bottom: 16px;
+   font-size: 14px;
+ }
+ [data-theme="dark"] .alert-bar {
+   background: #332b00;
+   border-color: #665500;
+   color: #ffd700;
+ }
+ .stats-row {
+   display: flex;
+   gap: 16px;
+   padding: 12px 0;
+   margin-bottom: 16px;
+   flex-wrap: wrap;
+   font-size: 13px;
+   color: var(--text-secondary);
+ }
+ .stats-row span { white-space: nowrap; }
+ .trend-section {
+   padding: 16px;
+   background: var(--card-bg);
+   border: 1px solid var(--border);
+   border-radius: 8px;
+   margin-bottom: 20px;
+ }
+ .trend-section h3 {
+   font-size: 16px;
+   margin-bottom: 12px;
+   color: var(--accent-hot);
+ }
+ .trend-list { display: flex; flex-wrap: wrap; gap: 8px; }
+ .trend-item {
+   padding: 6px 12px;
+   border-radius: 16px;
+   font-size: 13px;
+   display: inline-flex;
+   align-items: center;
+   gap: 4px;
+ }
+ .trend-item.rising { background: #fff0f0; color: #d32f2f; }
+ .trend-item.new { background: #e8f5e9; color: #2e7d32; }
+ .trend-item .arrow { font-weight: bold; }
+ [data-theme="dark"] .trend-item.rising { background: #4a1a1a; color: #ff6b6b; }
+ [data-theme="dark"] .trend-item.new { background: #1a3a1a; color: #69f0ae; }
+ .category-section { margin-bottom: 24px; }
+ .category-header {
+   font-size: 18px;
+   font-weight: bold;
+   padding: 12px 0;
+   border-bottom: 2px solid;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   cursor: pointer;
+   user-select: none;
+ }
+ .category-header .count-badge {
+   font-size: 13px;
+   font-weight: normal;
+   color: var(--text-secondary);
+   margin-left: auto;
+ }
+ .subcategory { margin: 12px 0; }
+ .subcategory-header {
+   font-size: 15px;
+   font-weight: 600;
+   color: var(--text-secondary);
+   cursor: pointer;
+   padding: 8px 0;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   user-select: none;
+ }
+ .subcategory-header::after { content: "\25BE"; font-size: 12px; }
+ .subcategory.collapsed .news-list { display: none; }
+ .subcategory.collapsed .subcategory-header::after { content: "\25B8"; }
+ .news-item {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+   padding: 10px 12px;
+   border-bottom: 1px solid var(--border);
+   transition: background 0.15s;
+   border-radius: 4px;
+ }
+ .news-item:hover { background: rgba(0,0,0,0.03); }
+ [data-theme="dark"] .news-item:hover { background: rgba(255,255,255,0.05); }
+ .news-title { flex: 1; min-width: 0; }
+ .news-title a {
+   color: var(--text);
+   text-decoration: none;
+   font-size: 15px;
+   line-height: 1.5;
+ }
+ .news-title a:hover { color: var(--accent-international); }
+ .news-meta {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   margin-top: 4px;
+   font-size: 12px;
+   color: var(--text-secondary);
+   flex-wrap: wrap;
+ }
+ .source-tag {
+   padding: 1px 8px;
+   border-radius: 3px;
+   font-size: 11px;
+   background: #e8f0fe;
+   color: var(--accent-international);
+ }
+ .source-tag.en { background: #e8f5e9; color: #2e7d32; }
+ .news-tags { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+ .tag-pill {
+   padding: 1px 8px;
+   border-radius: 10px;
+   font-size: 11px;
+   background: #f0f0f0;
+   color: var(--text-secondary);
+   cursor: pointer;
+   transition: all 0.2s;
+ }
+ .tag-pill:hover { background: var(--accent-international); color: white; }
+ .tag-pill.active { background: var(--accent-international); color: white; }
+ [data-theme="dark"] .tag-pill { background: #333; }
+ .freshness-time {
+   white-space: nowrap;
+   font-size: 12px;
+   color: var(--text-secondary);
+   min-width: 90px;
+   text-align: right;
+   flex-shrink: 0;
+ }
+ .tag-cloud {
+   padding: 16px 0;
+   border-top: 2px solid var(--border);
+   margin-top: 24px;
+ }
+ .tag-cloud h3 { font-size: 16px; margin-bottom: 12px; }
+ .tag-cloud .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+ .tag-cloud .tag {
+   padding: 4px 14px;
+   border-radius: 16px;
+   background: #e8f0fe;
+   color: var(--accent-international);
+   cursor: pointer;
+   font-size: 13px;
+   transition: all 0.2s;
+ }
+ .tag-cloud .tag:hover { background: var(--accent-international); color: white; }
+ .hot-search-section {
+   padding: 16px;
+   background: var(--card-bg);
+   border: 1px solid var(--border);
+   border-radius: 8px;
+   margin-bottom: 20px;
+ }
+ .hot-search-section h3 {
+   font-size: 16px;
+   margin-bottom: 12px;
+   color: var(--accent-hot);
+ }
+ .hot-search-list { counter-reset: hot; }
+ .hot-search-item {
+   padding: 6px 0;
+   border-bottom: 1px solid var(--border);
+   font-size: 14px;
+   display: flex;
+   gap: 8px;
+   align-items: baseline;
+ }
+ .hot-search-item::before {
+   counter-increment: hot;
+   content: counter(hot);
+   font-weight: bold;
+   color: var(--accent-hot);
+   min-width: 20px;
+ }
+ .hot-search-item:first-child::before,
+ .hot-search-item:nth-child(2)::before,
+ .hot-search-item:nth-child(3)::before {
+   color: var(--accent-hot);
+   font-size: 16px;
+ }
+ .no-results {
+   text-align: center;
+   padding: 40px;
+   color: var(--text-secondary);
+   font-size: 15px;
+ }
+ .footer {
+   text-align: center;
+   padding: 20px 0;
+   border-top: 1px solid var(--border);
+   margin-top: 24px;
+   color: var(--text-secondary);
+   font-size: 13px;
+ }
+ .stats-bar {
+   display: flex;
+   gap: 8px;
+   flex-wrap: wrap;
+   justify-content: center;
+ }
+ @media (max-width: 768px) {
+   body { padding: 12px; }
+   .header h1 { font-size: 20px; }
+   .filter-bar { gap: 6px; }
+   .filter-btn { padding: 4px 12px; font-size: 13px; }
+   .news-item { flex-direction: column; }
+   .freshness-time { text-align: left; margin-top: 4px; min-width: auto; }
+   .trend-list { gap: 6px; }
+   .trend-item { font-size: 12px; padding: 4px 8px; }
+ }
+ </style>
+</head>
+<body>
+ <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+
+ <div class="header">
+   <h1>📰 每日新闻速览</h1>
+   <div class="meta">
+     {{ date_display }} | 共 {{ total_count }} 条 | 更新于 {{ generated_time }} | {{ sources_count }} 个来源
+   </div>
+ </div>
+
+ {% if is_partial %}
+ <div class="alert-bar">
+   ⚠️ 本次有 {{ failed_count }} 个源采集失败，数据可能不完整
+ </div>
+ {% endif %}
+
+ {% if not is_mostly_today %}
+ <div class="alert-bar">
+   📅 当天新闻仅 {{ today_count }} 条，已补充近 7 天内容 {{ recent_count }} 条
+ </div>
+ {% endif %}
+
+ <div class="search-bar">
+   <input type="text" id="searchInput" placeholder="🔍 搜索新闻标题、标签、来源..." oninput="onSearch(this.value)">
+ </div>
+
+ <div class="filter-bar" id="filterBar">
+   <button class="filter-btn active" onclick="filterByCategory('all')">全部</button>
+   {% for cat_key, cat in categories.items() %}
+   <button class="filter-btn" onclick="filterByCategory('{{ cat_key }}')">{{ cat.icon }} {{ cat.label }}</button>
+   {% endfor %}
+   <button class="filter-btn" onclick="filterByCategory('trend')" style="color:var(--accent-hot)">🔥 趋势</button>
+ </div>
+
+ {% if hot_trend_enabled %}
+ <div class="trend-section" id="trendSection">
+   <h3>🔥 今日热词</h3>
+   <div class="trend-list">
+     {% for t in trends.get('rising', [])[:8] %}
+     <span class="trend-item rising">
+       <span>📈</span> {{ t.tag }} <span class="arrow">+{{ t.change }}</span>
+     </span>
+     {% endfor %}
+     {% for t in trends.get('new', [])[:5] %}
+     <span class="trend-item new">
+       <span>🆕</span> {{ t.tag }}
+     </span>
+     {% endfor %}
+   </div>
+ </div>
+ {% endif %}
+
+ {% if hot_search %}
+ <div class="hot-search-section" id="hotSearchSection">
+   <h3>🔥 实时热搜</h3>
+   <div class="hot-search-list">
+     {% for item in hot_search[:10] %}
+     <div class="hot-search-item">{{ item.title }}</div>
+     {% endfor %}
+   </div>
+ </div>
+ {% endif %}
+
+ {% for cat_key, cat in categories.items() %}
+ <div class="category-section" data-category="{{ cat_key }}">
+   <div class="category-header" style="border-color: {{ cat.color }}">
+     {{ cat.icon }} {{ cat.label }}
+     <span class="count-badge">{{ cat.total_count }} 条</span>
+   </div>
+
+   {% for sub_name, sub in cat.subcategories.items() %}
+   <div class="subcategory">
+     <div class="subcategory-header">
+       <span>{{ sub_name }} ({{ sub.count }})</span>
+     </div>
+     <div class="news-list">
+       {% for item in sub['items'] %}
+       <div class="news-item"
+            data-tags="{{ item.tags|join(',') }}"
+            data-source="{{ item.source_name }}"
+            data-title="{{ item.display_title }}"
+            data-category="{{ cat_key }}">
+         <div class="news-title">
+           <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.display_title }}</a>
+           <div class="news-meta">
+             <span class="source-tag{% if item.lang == 'en' %} en{% endif %}">{{ item.source_name }}</span>
+             {% if item.display_summary %}
+             <span>· {{ item.display_summary[:80] }}{% if item.display_summary|length > 80 %}...{% endif %}</span>
+             {% endif %}
+           </div>
+           {% if item.tags %}
+           <div class="news-tags">
+             {% for tag in item.tags[:5] %}
+             <span class="tag-pill" onclick="filterByTag('{{ tag }}')">#{{ tag }}</span>
+             {% endfor %}
+             {% if item.tags|length > 5 %}
+             <span class="tag-pill" style="background:transparent">+{{ item.tags|length - 5 }}</span>
+             {% endif %}
+           </div>
+           {% endif %}
+         </div>
+         <div class="freshness-time">
+           {% if item.display_date %}{{ item.display_date }} {% endif %}{{ item.display_time }}
+         </div>
+       </div>
+       {% else %}
+       <div class="news-item" style="justify-content:center;padding:16px;color:var(--text-secondary);">
+         <span>📭 暂无当天新闻，已展示近7天内容</span>
+       </div>
+       {% endfor %}
+     </div>
+   </div>
+   {% endfor %}
+ </div>
+ {% endfor %}
+
+ {% if top_tags %}
+ <div class="tag-cloud">
+   <h3>🏷️ 热门标签</h3>
+   <div class="tags">
+     {% for t in top_tags %}
+     <span class="tag" onclick="filterByTag('{{ t.tag }}')" style="font-size:{{ 13 + t.count }}px">
+       #{{ t.tag }} ({{ t.count }})
+     </span>
+     {% endfor %}
+   </div>
+ </div>
+ {% endif %}
+
+ <div class="footer">
+   <div class="stats-bar">
+     <span>⏰ 数据更新时间: {{ generated_time }}</span>
+     <span>|</span>
+     <span>📰 共 {{ total_count }} 条新闻</span>
+     {% if today_count %}
+     <span>|</span>
+     <span>📅 当天 {{ today_count }} 条 · 近7天 {{ recent_count }} 条</span>
+     {% endif %}
+   </div>
+ </div>
+
+ <script>
+   // === 主题切换 ===
+   function toggleTheme() {
+     const html = document.documentElement;
+     const btn = document.querySelector('.theme-toggle');
+     const isDark = html.getAttribute('data-theme') === 'dark';
+     html.setAttribute('data-theme', isDark ? '' : 'dark');
+     btn.textContent = isDark ? '🌙' : '☀️';
+     localStorage.setItem('theme', isDark ? 'light' : 'dark');
+   }
+   (function() {
+     if (localStorage.getItem('theme') === 'dark') {
+       document.documentElement.setAttribute('data-theme', 'dark');
+       document.querySelector('.theme-toggle').textContent = '☀️';
+     }
+   })();
+
+   // === 分类筛选 ===
+   function filterByCategory(category) {
+     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+     document.querySelectorAll('.filter-btn').forEach(b => {
+       if (category === 'all') {
+         if (b.textContent.includes('全部')) b.classList.add('active');
+       } else if (b.getAttribute('onclick')?.includes(category)) {
+         b.classList.add('active');
+       }
+     });
+     if (category === 'all') {
+       document.querySelector('.filter-bar .filter-btn:first-child').classList.add('active');
+     }
+
+     document.querySelectorAll('.category-section').forEach(el => {
+       if (category === 'all') { el.style.display = ''; }
+       else if (category === 'trend') { el.style.display = 'none'; }
+       else { el.style.display = el.dataset.category === category ? '' : 'none'; }
+     });
+
+     const trendSection = document.getElementById('trendSection');
+     const hotSection = document.getElementById('hotSearchSection');
+     if (trendSection) trendSection.style.display = category === 'trend' || category === 'all' ? '' : 'none';
+     if (hotSection) hotSection.style.display = category === 'trend' ? '' : (category === 'all' ? '' : 'none');
+     if (category === 'trend') {
+       document.querySelectorAll('.category-section').forEach(el => el.style.display = 'none');
+     }
+
+     const tagCloud = document.querySelector('.tag-cloud');
+     if (tagCloud) tagCloud.style.display = category === 'all' ? '' : 'none';
+   }
+
+   // === 标签筛选 ===
+   function filterByTag(tag) {
+     filterByCategory('all');
+     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+     document.querySelectorAll('.filter-btn').forEach(b => {
+       if (b.textContent.includes('全部')) b.classList.add('active');
+     });
+
+     let visibleCount = 0;
+     document.querySelectorAll('.news-item').forEach(el => {
+       const tags = (el.dataset.tags || '').split(',');
+       if (tags.includes(tag)) {
+         el.style.display = '';
+         visibleCount++;
+       } else {
+         el.style.display = 'none';
+       }
+     });
+
+     document.querySelectorAll('.tag-pill, .tag-cloud .tag').forEach(el => {
+       el.classList.toggle('active', el.textContent.includes(tag));
+     });
+
+     document.querySelectorAll('.category-section').forEach(el => {
+       const hasVisible = el.querySelector('.news-item[style=""]') !== null;
+       el.style.display = hasVisible ? '' : 'none';
+     });
+
+     window.scrollTo({ top: 0, behavior: 'smooth' });
+   }
+
+   // === 搜索 ===
+   function onSearch(query) {
+     query = query.toLowerCase().trim();
+     const trendSection = document.getElementById('trendSection');
+     const hotSection = document.getElementById('hotSearchSection');
+
+     if (!query) {
+       document.querySelectorAll('.news-item').forEach(el => el.style.display = '');
+       document.querySelectorAll('.category-section').forEach(el => el.style.display = '');
+       document.querySelector('.no-results')?.remove();
+       if (trendSection) trendSection.style.display = '';
+       if (hotSection) hotSection.style.display = '';
+       document.querySelectorAll('.subcategory').forEach(el => el.classList.remove('collapsed'));
+       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+       document.querySelector('.filter-bar .filter-btn:first-child')?.classList.add('active');
+       return;
+     }
+
+     if (trendSection) trendSection.style.display = 'none';
+     if (hotSection) hotSection.style.display = 'none';
+
+     let anyVisible = false;
+     document.querySelectorAll('.news-item').forEach(el => {
+       const title = (el.dataset.title || '').toLowerCase();
+       const tags = (el.dataset.tags || '').toLowerCase();
+       const source = (el.dataset.source || '').toLowerCase();
+       const match = title.includes(query) || tags.includes(query) || source.includes(query);
+       el.style.display = match ? '' : 'none';
+       if (match) anyVisible = true;
+     });
+
+     document.querySelectorAll('.category-section').forEach(el => {
+       const hasVisible = el.querySelector('.news-item[style=""]') !== null;
+       el.style.display = hasVisible ? '' : 'none';
+     });
+
+     document.querySelector('.no-results')?.remove();
+     if (!anyVisible) {
+       const div = document.createElement('div');
+       div.className = 'no-results';
+       div.textContent = '😕 没有找到匹配的新闻';
+       document.querySelector('.category-section')?.after(div);
+     }
+   }
+
+   // === 子分类折叠 ===
+   document.querySelectorAll('.subcategory-header').forEach(el => {
+     el.addEventListener('click', function() {
+       this.parentElement.classList.toggle('collapsed');
+     });
+   });
+
+   // === 键盘快捷键 ===
+   document.addEventListener('keydown', function(e) {
+     if (e.ctrlKey && e.key === 'd') { e.preventDefault(); toggleTheme(); }
+   });
+ </script>
+</body>
+</html>
+
